@@ -6,8 +6,8 @@ const contacts = [
   },
   {
     label: "Telegram",
-    value: "@1810211ab",
-    href: "https://t.me/1810211ab",
+    value: "@C21tury",
+    href: "https://t.me/C21tury",
   },
   {
     label: "LinkedIn",
@@ -16,8 +16,8 @@ const contacts = [
   },
   {
     label: "GitHub",
-    value: "github.com/1810211ab",
-    href: "https://github.com/1810211ab",
+    value: "github.com/AbduLLa-proger",
+    href: "https://github.com/AbduLLa-proger",
   },
 ];
 

@@ -44,7 +44,7 @@ export const Hero = () => {
 
           <div className="relative h-full w-full max-w-[500px]">
             <Image
-              src="/aa.png"
+              src="/abdullokh.png"
               alt="Абдуллох Бойбеков"
               width={900}
               height={900}

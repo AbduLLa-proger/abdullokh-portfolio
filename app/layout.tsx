@@ -25,6 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
+      <link href="/AB.png" rel="icon" type="image/x-icon" />
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-[#030712] text-white antialiased`}
       >

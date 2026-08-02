@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const projects = [
   {
     title: "LocaleFlow",
@@ -53,7 +55,9 @@ export const Projects = () => {
               className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-1 hover:border-violet-500/40"
             >
               <div className="aspect-[16/9] overflow-hidden bg-slate-900">
-                <img
+                <Image
+                  width={500}
+                  height={500}
                   src={project.image}
                   alt={project.title}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
