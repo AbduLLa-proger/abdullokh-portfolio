@@ -1,3 +1,7 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+
 const contacts = [
   {
     label: "Email",
@@ -22,6 +26,44 @@ const contacts = [
 ];
 
 export const Contact = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setStatus("idle");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      message: formData.get("message"),
+    };
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      setStatus("success");
+      form.reset();
+    } catch (error) {
+      setStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <section id="contact" className="border-b border-white/10">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[0.9fr_1.1fr]">
@@ -54,7 +96,10 @@ export const Contact = () => {
           </div>
         </div>
 
-        <form className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+        >
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="flex flex-col gap-2">
               <span className="text-sm text-slate-400">Имя</span>
@@ -62,6 +107,7 @@ export const Contact = () => {
               <input
                 type="text"
                 name="name"
+                required
                 placeholder="Ваше имя"
                 className="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-violet-500"
               />
@@ -73,6 +119,7 @@ export const Contact = () => {
               <input
                 type="email"
                 name="email"
+                required
                 placeholder="example@email.com"
                 className="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-violet-500"
               />
@@ -85,6 +132,7 @@ export const Contact = () => {
             <textarea
               name="message"
               rows={6}
+              required
               placeholder="Расскажите о вашем проекте"
               className="resize-none rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-violet-500"
             />
@@ -92,10 +140,22 @@ export const Contact = () => {
 
           <button
             type="submit"
-            className="mt-6 w-full rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 font-medium text-white transition hover:opacity-90"
+            disabled={isSubmitting}
+            className="mt-6 w-full rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Отправить сообщение
+            {isSubmitting ? "Отправка..." : "Отправить сообщение"}
           </button>
+
+          {status === "success" && (
+            <p className="mt-4 text-sm text-emerald-400">
+              Сообщение успешно отправлено!
+            </p>
+          )}
+          {status === "error" && (
+            <p className="mt-4 text-sm text-red-400">
+              Не удалось отправить сообщение. Попробуйте ещё раз.
+            </p>
+          )}
         </form>
       </div>
     </section>
