@@ -1,56 +1,45 @@
-const details = [
-  {
-    label: "Локация",
-    value: "Ташкент, Узбекистан",
-  },
-  {
-    label: "Специализация",
-    value: "Frontend Development",
-  },
-  {
-    label: "Опыт",
-    value: "4+ года",
-  },
-  {
-    label: "Языки",
-    value: "Русский, English B2",
-  },
-];
+import Image from "next/image";
+import { Experience } from "./Experience";
+import { PortraitScene } from "./PortraitScene";
+import styles from "./About.module.css";
+
+const portraitSizes =
+  "(min-width: 50.0625rem) calc((min(49.95vw, 46.44rem) + clamp(1.25rem, 3.75vw, 4rem)) * 1.05), calc(min(100vw - clamp(2.5rem, 7.5vw, 8rem), 26.25rem) * 1.05)";
 
 export const About = () => {
   return (
-    <section id="about" className="border-b border-white/10">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <h2 className="text-2xl font-semibold text-white">
-            <span className="mr-2 text-violet-500">•</span>
-            Обо мне
+    <div className={`portfolio-container ${styles.layout}`}>
+      <figure className={styles.art}>
+        <PortraitScene>
+          <Image
+            src="/abdullokh.png"
+            alt="Портрет Абдуллоха Бойбекова"
+            width={1122}
+            height={1402}
+            sizes={portraitSizes}
+            loading="lazy"
+          />
+        </PortraitScene>
+      </figure>
+
+      <div className={styles.text}>
+        <section id="about" aria-labelledby="about-title" className={styles.about}>
+          <h2 id="about-title" className={styles.heading}>
+            Обо мне<span aria-hidden="true">.</span>
           </h2>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-400">
-            Я frontend-разработчик с опытом создания адаптивных и удобных
-            веб-интерфейсов. Работаю с React, TypeScript, Next.js и современными
-            инструментами frontend-разработки.
+          <p className={styles.bio}>
+            Я фронтенд-разработчик из Ташкента, Узбекистан. На React, Next.js и
+            TypeScript создаю веб-интерфейсы и инструменты для локализации.
           </p>
-
-          <p className="mt-4 max-w-2xl leading-7 text-slate-400">
-            Помимо коммерческой разработки, создаю собственные проекты,
-            npm-пакеты и приложения для локализации, обучения и автоматизации.
+          <p className={styles.facts}>
+            <span>4+ года опыта</span>{" "}
+            <span>Русский, английский B2</span>
           </p>
-        </div>
+        </section>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {details.map((item) => (
-            <div
-              key={item.label}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-            >
-              <p className="text-sm text-slate-500">{item.label}</p>
-              <p className="mt-2 font-medium text-white">{item.value}</p>
-            </div>
-          ))}
-        </div>
+        <Experience />
       </div>
-    </section>
+    </div>
   );
 };

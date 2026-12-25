@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "tsc -p tsconfig.test.json && node --test build/test/tests/contact.test.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

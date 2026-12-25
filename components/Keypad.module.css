@@ -1,0 +1,284 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100%, 46rem);
+  aspect-ratio: 1.12;
+  margin-inline: auto;
+}
+
+.dots,
+.reflection,
+.tilt,
+.case::before,
+.case::after,
+.deck::before,
+.keycap,
+.caption {
+  pointer-events: none;
+}
+
+.tilt {
+  position: absolute;
+  inset: 0;
+  transform: perspective(1050px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transition: transform 220ms cubic-bezier(0.2, 0.72, 0.25, 1);
+}
+
+.tilt[data-tracking] {
+  transition-duration: 100ms;
+}
+
+.caption {
+  position: absolute;
+  inset: calc(100% + 0.15rem) 0 auto;
+  display: flex;
+  min-height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: #f0e7f4;
+  font: 0.85rem / 1.25rem ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+.pointerIcon {
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
+  font-size: 1.15rem;
+  font-variant-emoji: text;
+}
+
+.dots {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 13% -8%;
+  background: radial-gradient(circle, #c485f0 0.8px, transparent 1.15px)
+    0 0 / 3.65cqi 3.25cqi;
+  opacity: 0.74;
+  mask-image: radial-gradient(ellipse at 57% 24%, #000 20%, #000c 48%, transparent 79%);
+}
+
+.reflection {
+  position: absolute;
+  z-index: -1;
+  inset: 81% 17% -1% 6%;
+  background: radial-gradient(ellipse at center, #872cf0b8 0%, #6121a875 34%, transparent 75%);
+  filter: blur(1.7cqi);
+  transform: rotate(14deg);
+}
+
+.case {
+  position: absolute;
+  top: 43.5%;
+  left: 51%;
+  width: 68%;
+  aspect-ratio: 0.97;
+  transform: translate(-50%, -50%) perspective(1050px) rotateX(24deg)
+    rotateY(-12deg) rotateZ(25deg) skewX(-7deg);
+}
+
+.case::before,
+.case::after {
+  position: absolute;
+  content: "";
+}
+
+.case::before {
+  inset: 0;
+  border: 1px solid #73647f;
+  border-radius: 13%;
+  background: linear-gradient(112deg, #2b2138 12%, #1d142a 46%, #695973 92%, #392f44);
+  box-shadow:
+    1.5cqi 3cqi 4.5cqi #040209ed,
+    inset -1.25cqi -0.3cqi 1.35cqi #c1a9d35c,
+    inset 0.3cqi -0.7cqi 0.8cqi #110a19;
+  transform: translate(3%, 9%);
+}
+
+.case::after {
+  z-index: 1;
+  right: 9%;
+  bottom: -7%;
+  left: 6%;
+  height: 2.7%;
+  border-bottom: 0.55cqi solid #d787ff;
+  border-radius: 0 0 28% 30% / 0 0 95% 95%;
+  box-shadow: 0 0.6cqi 1.1cqi -0.27cqi #a722ff;
+}
+
+.deck {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 2.8%;
+  padding: 4.35%;
+  border: 1px solid #bcb1c7;
+  border-radius: 13%;
+  background: linear-gradient(140deg, #ded2df, #655a6d 21%, #2e2638 52%, #827387 84%, #b4a3ba);
+  box-shadow:
+    0 0.7cqi 1.4cqi #130b1b7a,
+    inset 0.2cqi 0.25cqi 0.65cqi #fff9;
+}
+
+.deck::before {
+  position: absolute;
+  inset: 1.55%;
+  border-radius: 12%;
+  background: #100d17;
+  box-shadow: inset 0 0 1.6cqi #030207;
+  content: "";
+}
+
+.key {
+  position: relative;
+  min-width: 0;
+  border-radius: 24%;
+  outline-offset: 2px;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--lavender);
+}
+
+.keycap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, var(--key-side-light), var(--key-side-dark) 78%);
+  box-shadow:
+    0.28cqi 0.65cqi 0.65cqi #020106,
+    inset 0.12cqi 0.12cqi 0.25cqi #fff2,
+    inset -0.35cqi -0.45cqi 0.8cqi #09041289;
+  transition: transform 175ms cubic-bezier(0.2, 0.8, 0.28, 1), box-shadow 175ms ease-out;
+}
+
+.keycap::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #eed3ff;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0.7cqi #c887f88c;
+  opacity: 0;
+  transition: opacity 175ms ease-out;
+  content: "";
+}
+
+.key:is(:active, [data-pointer-down], [data-enter-down]) .keycap {
+  transform: translateY(clamp(2px, 0.85cqi, 6px));
+  box-shadow:
+    0.05cqi 0.2cqi 0.35cqi #020106,
+    inset 0.12cqi 0.12cqi 0.25cqi #fff2,
+    inset -0.35cqi -0.45cqi 0.8cqi #09041289;
+  transition-duration: 85ms;
+}
+
+.key:is(:active, [data-pointer-down], [data-enter-down]) .keycap::after {
+  opacity: 0.68;
+  transition-duration: 85ms;
+}
+
+.keyface {
+  position: absolute;
+  inset: 0 4% 14%;
+  display: grid;
+  place-items: center;
+  border-radius: 23%;
+  background:
+    radial-gradient(ellipse at 25% 4%, var(--key-highlight), transparent 65%),
+    linear-gradient(142deg, var(--key-top-light), var(--key-top-dark));
+  box-shadow:
+    inset 0.13cqi 0.18cqi 0.35cqi #fff4,
+    inset -0.12cqi -0.17cqi 0.35cqi #09041133,
+    0.15cqi 0.28cqi 0.5cqi var(--key-lip);
+}
+
+.legend {
+  color: var(--key-ink, #fff9ff);
+  font-family: var(--font-manrope), "Segoe UI Symbol", sans-serif;
+  font-size: 5.7cqi;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.graphite {
+  --key-highlight: #b3a6c329;
+  --key-top-light: #383240;
+  --key-top-dark: #1b1724;
+  --key-side-light: #3a3141;
+  --key-side-dark: #100c17;
+  --key-lip: #0e0916a6;
+}
+
+.ivory {
+  --key-highlight: #fff9f3e6;
+  --key-top-light: #eee2da;
+  --key-top-dark: #d6c6c3;
+  --key-side-light: #efdfd7;
+  --key-side-dark: #82727e;
+  --key-lip: #fff1e7b3;
+  --key-ink: #19101d;
+}
+
+.code {
+  --key-highlight: #e3c6ffb0;
+  --key-top-light: #923bff;
+  --key-top-dark: #581aca;
+  --key-side-light: #9d48f8;
+  --key-side-dark: #30135e;
+  --key-lip: #df9bf9d4;
+}
+
+.code .keyface {
+  box-shadow:
+    inset 0 0 0.65cqi #ebcaff,
+    0.2cqi 0.35cqi 1.8cqi #a244ffab;
+}
+
+.code .legend {
+  font-size: 7.4cqi;
+  letter-spacing: 0.045em;
+}
+
+.returnKey {
+  --key-highlight: #ecd5ff9c;
+  --key-top-light: #b77ae3;
+  --key-top-dark: #8c57c3;
+  --key-side-light: #b47edd;
+  --key-side-dark: #4b326a;
+  --key-lip: #d6a9f494;
+}
+
+.returnKey .legend {
+  font-family: "Segoe UI Symbol", var(--font-manrope), sans-serif;
+  font-size: 9.3cqi;
+}
+
+@media (max-width: 47.999rem) {
+  .stage {
+    width: min(100%, 32rem);
+  }
+
+  .dots {
+    inset-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .keycap,
+  .keycap::after {
+    transition: none;
+  }
+
+  .tilt,
+  .key:is(:active, [data-pointer-down], [data-enter-down]) .keycap {
+    transform: none;
+  }
+}

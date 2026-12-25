@@ -1,102 +1,77 @@
 import Image from "next/image";
+import styles from "./Projects.module.css";
+
+const coverSizes =
+  "(min-width: 46rem) calc((min(92.5vw, 86rem) - clamp(1.5rem, 3.1vw, 3rem)) / 3), calc(100vw - clamp(2.5rem, 7.5vw, 8rem))";
 
 const projects = [
   {
-    title: "LocaleFlow",
-    description:
-      "Платформа для управления переводами и локализациями в больших проектах.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    image: "/projects/localeflow.png",
-    href: "#",
-    type: "Web App",
-  },
-  {
+    id: "project-react-i18next-scanner",
     title: "react-i18next-scanner",
     description:
       "CLI-инструмент для поиска неиспользуемых и динамических переводов в проектах.",
     stack: ["TypeScript", "Node.js", "CLI"],
-    image: "/projects/react-i18next-scanner.png",
-    href: "#",
-    type: "NPM Package",
+    image: "/projects/react-i18next-scanner.webp",
   },
   {
-    title: "Math Speed Game",
+    id: "project-localeflow",
+    title: "LocaleFlow",
+    description:
+      "Платформа для управления переводами и локализациями в больших проектах.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    image: "/projects/localeflow.webp",
+  },
+  {
+    id: "project-math-speed",
+    title: "Math Speed",
     description:
       "Игра на реакцию и математику для тренировки скорости мышления.",
     stack: ["React", "TypeScript", "Tailwind CSS"],
-    image: "/projects/math-speed-game.png",
-    href: "#",
-    type: "Web App",
+    image: "/projects/math-speed.webp",
   },
 ];
 
 export const Projects = () => {
   return (
-    <section id="projects" className="border-b border-white/10">
-      <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="flex items-center justify-between gap-6">
-          <h2 className="text-2xl font-semibold text-white">
-            <span className="mr-2 text-violet-500">•</span>
-            Портфолио
-          </h2>
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className={`portfolio-container ${styles.gallery}`}
+    >
+      <h2 id="projects-title" className={styles.heading}>
+        Избранные проекты{" "}
+        <span className={styles.count}>
+          ({String(projects.length).padStart(2, "0")})
+        </span>
+      </h2>
 
-          <a
-            href="#"
-            className="hidden text-sm font-medium text-violet-400 transition hover:text-violet-300 sm:block"
-          >
-            Смотреть все проекты →
-          </a>
-        </div>
+      <div className={styles.grid}>
+        {projects.map(({ id, title, description, stack, image }) => (
+          <article className={styles.project} id={id} key={id}>
+            <details>
+              <summary className={styles.cover}>
+                <h3 className={styles.label}>
+                  <Image
+                    className={styles.image}
+                    src={image}
+                    width={1200}
+                    height={800}
+                    alt=""
+                    loading="lazy"
+                    sizes={coverSizes}
+                  />
+                  <span>{title}</span>
+                  <span className={styles.indicator} aria-hidden="true" />
+                </h3>
+              </summary>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <article
-              key={project.title}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-1 hover:border-violet-500/40"
-            >
-              <div className="aspect-[16/9] overflow-hidden bg-slate-900">
-                <Image
-                  width={500}
-                  height={500}
-                  src={project.image}
-                  alt={project.title}
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                />
+              <div className={styles.description}>
+                <p>{description}</p>
+                <p className={styles.stack}>{stack.join(" · ")}</p>
               </div>
-
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-xl font-semibold text-white">
-                    {project.title}
-                  </h3>
-
-                  <span className="shrink-0 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-400">
-                    {project.type}
-                  </span>
-                </div>
-
-                <p className="mt-3 leading-6 text-slate-400">
-                  {project.description}
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.stack.map((technology) => (
-                    <span key={technology} className="text-sm text-slate-500">
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href={project.href}
-                  className="mt-5 inline-flex text-sm font-medium text-violet-400 transition hover:text-violet-300"
-                >
-                  Посмотреть проект ↗
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+            </details>
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -1,0 +1,92 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  overflow: clip;
+  background: radial-gradient(
+    ellipse 56% 52% at 49% 51%,
+    #452078a6 2%,
+    #32185166 54%,
+    transparent 87%
+  );
+  mask-image:
+    linear-gradient(to right, transparent, black 7%, black 95%, transparent),
+    linear-gradient(to top, transparent, black 9%);
+  mask-composite: intersect;
+}
+
+.scene::before {
+  position: absolute;
+  inset: 2% 52% 50% 4%;
+  background: radial-gradient(#ba84ff9c 0.8px, transparent 1.15px)
+    0 0 / 3.7cqi 3.7cqi;
+  mask-image: radial-gradient(ellipse 77% 60% at 23% 28%, black, transparent);
+  pointer-events: none;
+  content: "";
+}
+
+.back,
+.front,
+.subject {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.back,
+.front {
+  background: center / 100% 100% no-repeat;
+}
+
+.back {
+  z-index: 1;
+  background-image: url("/about/glass-back.svg");
+}
+
+.subject {
+  z-index: 2;
+  filter:
+    drop-shadow(0 -1px 1px #deb6ffcb)
+    drop-shadow(0 -0.35cqi 0.6cqi #ae62fcad)
+    drop-shadow(0 0 3.5cqi #7d34d953);
+}
+
+.subject > img {
+  position: absolute;
+  inset-block-start: -0.6%;
+  inset-inline-start: -1%;
+  width: 105%;
+  max-width: none;
+  height: auto;
+  filter: grayscale(1) contrast(1.1) brightness(1.06);
+}
+
+.front {
+  z-index: 3;
+  background-image: url("/about/glass-front.svg");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .back,
+  .front {
+    transition: transform 420ms cubic-bezier(0.2, 0.62, 0.2, 1);
+  }
+
+  .scene[data-tracking] :is(.back, .front) {
+    transition-duration: 180ms;
+  }
+
+  /* Compensate for perspective scaling so the two SVG artboards match at rest. */
+  .back {
+    transform: perspective(220cqi) rotateX(var(--ribbon-pitch, 0deg))
+      rotateY(var(--ribbon-yaw, 0deg)) translateZ(-18cqi) scale(1.081818);
+  }
+
+  .front {
+    transform: perspective(220cqi) rotateX(var(--ribbon-pitch, 0deg))
+      rotateY(var(--ribbon-yaw, 0deg)) translateZ(23cqi) scale(0.895455);
+  }
+}

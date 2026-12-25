@@ -21,11 +21,7 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <link href="/AB.png" rel="icon" type="image/x-icon" />
-      <body
-        className={`${manrope.variable} min-h-screen bg-[#030712] text-white antialiased`}
-      >
-        {children}
-      </body>
+      <body className={`${manrope.variable} min-h-screen antialiased`}>{children}</body>
     </html>
   );
 }
